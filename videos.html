@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos | Lotus ENgineers</title>
+    <link rel="stylesheet" href="videos.css" />
+    <link rel="stylesheet" href="navbar.css" />
+    <link rel="stylesheet" href="footer.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="navbar.js" defer></script>
+</head>
+<body>
+
+    <section class="gallery-hero">
+        <div class="hero-inner glass">
+        <h1>Videos</h1>
+        <p>Videos of our machinery, factory floor, and installations.</p>
+        </div>
+        <div class="bubbles">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section class="gallery-grid">
+        <div class="wrap">
+            <div class="grid">
+                <div class="cell">
+                    <video width="420" height="300" controls>
+                        <source src="videos/Lotus3.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="cell">
+                    <video width="320" height="240" controls>
+                        <source src="videos/Lotus4.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="cell">
+                    <video width="320" height="240" controls>
+                        <source src="videos/Lotus5.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <!-- <div class="cell">
+                    <video width="320" height="240" controls>
+                        <source src="videos/Lotus5.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="cell">
+                    <video width="320" height="240" controls>
+                        <source src="videos/Lotus5.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="cell">
+                    <video width="320" height="240" controls>
+                        <source src="videos/Lotus5.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="cell">
+                    <video width="320" height="240" controls>
+                        <source src="videos/Lotus5.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="cell">
+                    <video width="320" height="240" controls>
+                        <source src="videos/Lotus5.mp4" type="video/mp4">
+                    </video>
+                </div> -->
+            
+        
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+
+    <div class="lightbox" id="lightbox">
+        <div class="content">
+        <button class="close" id="lb-close">Close</button>
+        <img id="lb-img" src="" alt="Preview" />
+        </div>
+    </div>
+
+    <section id="floating-buttons" style="
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+    ">
+
+    <!-- Back to Top -->
+    <button id="backToTop" title="Back to Top" style="
+    background:#e10980;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+    color:white;
+    font-size:22px;
+    border:none;
+    cursor:pointer;
+    display:none;
+  ">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/919823386085?text=Hi" target="_blank" style="
+      text-decoration: none;
+      background:#25D366;
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 4px 12px rgba(0,0,0,.3);
+      color:white;
+      font-size:26px;
+     " title="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+  </section>
+
+  <script>
+    const gridImgs = document.querySelectorAll('.grid img');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbClose = document.getElementById('lb-close');
+    gridImgs.forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    function closeLb() { lb.classList.remove('open'); lbImg.src = ''; }
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    // Back to Top button
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        backToTop.style.display = "flex";
+      } else {
+        backToTop.style.display = "none";
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+  </script>
+    
+</body>
+</html>
